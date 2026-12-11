@@ -188,6 +188,32 @@ concentric rings). No film, TV, or anime footage.
 <sub>The same aurora face, cropped from the preview column for a social post</sub><br>
 <img src="docs/images/showcase/web-band.png" width="260" alt="Band preview close-up"></p>
 
+### Sample wallpapers you can try
+
+Three **AI-generated** looping animations, already at the band's 212×520, about 12 FPS and 4 seconds.
+The files live in [`docs/images/showcase/demo-gifs/`](docs/images/showcase/demo-gifs/).
+Download one and drop it into the web, Windows, or Android build.
+
+<table>
+<tr>
+<td align="center"><b>Koi</b><br>
+<img src="docs/images/showcase/demo-gifs/koi.gif" width="160" alt="Koi sample wallpaper"></td>
+<td align="center"><b>Jellyfish</b><br>
+<img src="docs/images/showcase/demo-gifs/jellyfish.gif" width="160" alt="Jellyfish sample wallpaper"></td>
+<td align="center"><b>Pixel night</b><br>
+<img src="docs/images/showcase/demo-gifs/pixel_night.gif" width="160" alt="Pixel night sample wallpaper"></td>
+</tr>
+</table>
+
+The web app after loading them (koi alone; all three, with the preview on pixel night):
+
+<table>
+<tr>
+<td align="center"><img src="docs/images/showcase/web-demo-koi.png" width="440" alt="Web app with the koi GIF"></td>
+<td align="center"><img src="docs/images/showcase/web-demo-pixel.png" width="440" alt="Web app with all three sample GIFs"></td>
+</tr>
+</table>
+
 ---
 
 ## Features
@@ -792,6 +818,7 @@ miband11-watchface-maker/
 │       ├── android-light.png      Android light (reconstructed from source dp/colors)
 │       ├── android-dark.png       Android dark (same)
 │       └── showcase/              Web showcase (live screenshots, original gradients)
+│           └── demo-gifs/         AI-generated sample wallpapers (koi / jellyfish / pixel_night)
 ├── tools/
 │   ├── verify_face.py         .face structure checker (read-only, understands AOD layout)
 │   ├── bench_quality.py       Size / quality measurement script

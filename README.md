@@ -181,6 +181,32 @@
 <sub>同一张极光壁纸，从预览列裁出来，方便发到社交平台</sub><br>
 <img src="docs/images/showcase/web-band.png" width="260" alt="手环预览特写"></p>
 
+### 可试玩的示例壁纸
+
+三张 **AI 生成**的循环动画，尺寸就是手环的 212×520，约 12 FPS、4 秒。
+文件在 [`docs/images/showcase/demo-gifs/`](docs/images/showcase/demo-gifs/)，
+下载后拖进网页版、Windows 版或安卓版就能当壁纸。
+
+<table>
+<tr>
+<td align="center"><b>锦鲤</b><br>
+<img src="docs/images/showcase/demo-gifs/koi.gif" width="160" alt="锦鲤示例壁纸"></td>
+<td align="center"><b>水母</b><br>
+<img src="docs/images/showcase/demo-gifs/jellyfish.gif" width="160" alt="水母示例壁纸"></td>
+<td align="center"><b>像素月夜</b><br>
+<img src="docs/images/showcase/demo-gifs/pixel_night.gif" width="160" alt="像素月夜示例壁纸"></td>
+</tr>
+</table>
+
+拖进网页版之后（锦鲤一张；三张一起，预览停在像素月夜）：
+
+<table>
+<tr>
+<td align="center"><img src="docs/images/showcase/web-demo-koi.png" width="440" alt="网页版载入锦鲤"></td>
+<td align="center"><img src="docs/images/showcase/web-demo-pixel.png" width="440" alt="网页版载入三张示例"></td>
+</tr>
+</table>
+
 ---
 
 ## 功能
@@ -729,6 +755,7 @@ miband11-watchface-maker/
 │       ├── android-light.png      安卓版浅色（按源码 dp 与配色离线重绘）
 │       ├── android-dark.png       安卓版深色（同上）
 │       └── showcase/              网页版效果图（实机截图，原创渐变动画）
+│           └── demo-gifs/         AI 生成的示例壁纸（koi / jellyfish / pixel_night）
 ├── tools/
 │   ├── verify_face.py          .face 结构检查器（只读，认得 AOD 产物的布局）
 │   ├── bench_quality.py        体积 / 画质实测脚本
