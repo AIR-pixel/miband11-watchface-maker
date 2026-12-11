@@ -43,6 +43,7 @@
 - [它解决什么问题](#它解决什么问题)
 - [下载](#下载)
 - [界面截图](#界面截图)
+- [效果展示](#效果展示)
 - [功能](#功能)
 - [配置说明](#配置说明)
 - [功能自定义详解](#功能自定义详解)
@@ -116,10 +117,10 @@
 <tr>
 <td align="center"><b>Windows · 页签 ① 动态壁纸</b><br>
 <sub>框选裁剪 + 压缩/帧率/帧数 + 实时体积预估</sub><br>
-<img src="docs/images/win-1-wallpaper.png" width="280" alt="Windows 页签 1"></td>
+<img src="docs/images/win-1-wallpaper.png" width="440" alt="PC 页签 1"></td>
 <td align="center"><b>Windows · 页签 ② 功能自定义</b><br>
 <sub>AOD 预览 · 主屏时间日期 · 交互 · 多壁纸</sub><br>
-<img src="docs/images/win-2-function.png" width="280" alt="Windows 页签 2"></td>
+<img src="docs/images/win-2-function.png" width="440" alt="PC 页签 2"></td>
 </tr>
 <tr>
 <td align="center"><b>安卓版 · 浅色</b><br>
@@ -131,9 +132,54 @@
 </tr>
 </table>
 
-> 安卓版这两张是**按源码里的 dp 与配色参数离线重绘**的效果图，不是真机截图（开发环境无安卓设备）。
+> PC 这两张是当前 Python 界面的实机运行截图（源码与 Windows 版是同一套 `watchface-tool`），
+> 在 Linux 上抓的。Windows 专有的 ttk `vista` 主题这里没有，控件皮肤是回退后的默认主题；
+> 布局、文案，以及已经去掉的「Compiler.exe（自备）」一步，都是现在的界面。
+> 这个环境的窗口管理器没有给 Tk 窗口加标题栏，所以图里看不到窗口标题。
+>
+> 安卓版这两张仍是**按源码里的 dp 与配色参数离线重绘**的效果图，不是真机截图。
 > 布局与配色是照 `MainActivity.kt` / `Palette.kt` 逐项算出来并校验过的
-> （见 [docs/项目经验.md](./docs/项目经验.md)）。Windows 版那两张是真机运行截图。
+> （见 [docs/项目经验.md](./docs/项目经验.md)）。这次没有可运行的 Android 模拟器
+> （环境里没有 Android SDK，也没有 KVM），所以没有换成真机图。
+
+---
+
+## 效果展示
+
+网页版实机截图，[在线版](https://air-pixel.github.io/miband11-watchface-maker/) 打开就是这套界面。
+表盘画面是为本页生成的原创程序化渐变（极光条带、暖色光斑、同心光环），
+不是影视或动漫素材。
+
+<table>
+<tr>
+<td align="center"><b>极光 · 叠加时间</b><br>
+<sub>PNG P256 · 12 FPS · 18 帧</sub><br>
+<img src="docs/images/showcase/web-aurora.png" width="440" alt="网页版极光壁纸"></td>
+<td align="center"><b>暖色光斑 · 时间与日期</b><br>
+<sub>字号与纵向位置可调，日期叠在时间下方</sub><br>
+<img src="docs/images/showcase/web-time-date.png" width="440" alt="网页版时间与日期"></td>
+</tr>
+<tr>
+<td align="center"><b>同心光环 · 时间靠下</b><br>
+<sub>同一套预览，把时间滑到表盘下半</sub><br>
+<img src="docs/images/showcase/web-time-low.png" width="440" alt="网页版时间靠下"></td>
+<td align="center"><b>息屏 AOD</b><br>
+<sub>时间 + 日期，数字颜色 #F3E6C2，预算里多出息屏一段</sub><br>
+<img src="docs/images/showcase/web-aod.png" width="440" alt="网页版息屏预览"></td>
+</tr>
+<tr>
+<td align="center"><b>三张壁纸</b><br>
+<sub>短按轮换；预览停在第二张暖色光斑</sub><br>
+<img src="docs/images/showcase/web-multi.png" width="440" alt="网页版多壁纸"></td>
+<td align="center"><b>JPEG · 有损</b><br>
+<sub>调色板档位让位，质量 80，体积预算跟着下降</sub><br>
+<img src="docs/images/showcase/web-jpeg.png" width="440" alt="网页版 JPEG 编码"></td>
+</tr>
+</table>
+
+<p align="center"><b>手环特写</b><br>
+<sub>同一张极光壁纸，从预览列裁出来，方便发到社交平台</sub><br>
+<img src="docs/images/showcase/web-band.png" width="260" alt="手环预览特写"></p>
 
 ---
 
@@ -678,10 +724,11 @@ miband11-watchface-maker/
 │   ├── 体积与画质实测.md        全部实测数据
 │   ├── 项目经验.md             踩过的坑、结论、方法论
 │   └── images/                 README 里的界面截图
-│       ├── win-1-wallpaper.png    Windows 页面 1（真机运行截图）
-│       ├── win-2-function.png     Windows 页面 2（真机运行截图）
+│       ├── win-1-wallpaper.png    PC 页面 1（Linux 实机截图；无 vista 主题）
+│       ├── win-2-function.png     PC 页面 2（同上）
 │       ├── android-light.png      安卓版浅色（按源码 dp 与配色离线重绘）
-│       └── android-dark.png       安卓版深色（同上）
+│       ├── android-dark.png       安卓版深色（同上）
+│       └── showcase/              网页版效果图（实机截图，原创渐变动画）
 ├── tools/
 │   ├── verify_face.py          .face 结构检查器（只读，认得 AOD 产物的布局）
 │   ├── bench_quality.py        体积 / 画质实测脚本

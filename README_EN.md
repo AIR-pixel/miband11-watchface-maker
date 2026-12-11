@@ -46,6 +46,7 @@ same algorithms and producing the same output format.
 - [What problem does it solve](#what-problem-does-it-solve)
 - [Download](#download)
 - [Screenshots](#screenshots)
+- [Showcase](#showcase)
 - [Features](#features)
 - [Configuration](#configuration)
 - [Feature details](#feature-details)
@@ -121,10 +122,10 @@ The web version currently accepts GIF / video only, not still images; use the Wi
 <tr>
 <td align="center"><b>Windows · Tab ① Animated wallpaper</b><br>
 <sub>Crop selection + compression / fps / frame cap + live size estimate</sub><br>
-<img src="docs/images/win-1-wallpaper.png" width="280" alt="Windows tab 1"></td>
+<img src="docs/images/win-1-wallpaper.png" width="440" alt="PC tab 1"></td>
 <td align="center"><b>Windows · Tab ② Features</b><br>
 <sub>AOD preview · home-screen time &amp; date · tap actions · wallpapers</sub><br>
-<img src="docs/images/win-2-function.png" width="280" alt="Windows tab 2"></td>
+<img src="docs/images/win-2-function.png" width="440" alt="PC tab 2"></td>
 </tr>
 <tr>
 <td align="center"><b>Android · Light</b><br>
@@ -136,10 +137,56 @@ The web version currently accepts GIF / video only, not still images; use the Wi
 </tr>
 </table>
 
-> The two Android images are **offline renderings reconstructed from the dp values and color
-> parameters in the source**, not device screenshots (no Android device was available during
-> development). Layout and colors were computed and cross-checked item by item against
-> `MainActivity.kt` / `Palette.kt`. The two Windows images are real screenshots.
+> The two PC images are real screenshots of the current Python UI (the same `watchface-tool`
+> shipped for Windows), captured on Linux. The Windows-only ttk `vista` theme is not available
+> here, so the widget chrome is the fallback default theme. Layout, labels, and the removed
+> "bring your own Compiler.exe" step are the current UI. This environment's window manager
+> does not put a title bar on Tk windows, so none appears in the shots.
+>
+> The two Android images are still **offline renderings reconstructed from the dp values and
+> color parameters in the source**, not device screenshots. Layout and colors were computed
+> and cross-checked item by item against `MainActivity.kt` / `Palette.kt`. No Android emulator
+> could be run this time (no Android SDK and no KVM), so they were left as reconstructions.
+
+---
+
+## Showcase
+
+Live screenshots of the web version — the same UI as the
+[hosted build](https://air-pixel.github.io/miband11-watchface-maker/).
+The faces are original procedural gradients made for this page (aurora ribbons, warm orbs,
+concentric rings). No film, TV, or anime footage.
+
+<table>
+<tr>
+<td align="center"><b>Aurora · time overlay</b><br>
+<sub>PNG P256 · 12 FPS · 18 frames</sub><br>
+<img src="docs/images/showcase/web-aurora.png" width="440" alt="Web aurora wallpaper"></td>
+<td align="center"><b>Warm orbs · time and date</b><br>
+<sub>Size and vertical offset are adjustable; the date sits under the time</sub><br>
+<img src="docs/images/showcase/web-time-date.png" width="440" alt="Web time and date"></td>
+</tr>
+<tr>
+<td align="center"><b>Rings · clock set low</b><br>
+<sub>Same preview, with the time slid into the lower half</sub><br>
+<img src="docs/images/showcase/web-time-low.png" width="440" alt="Web clock set low"></td>
+<td align="center"><b>Always-on display</b><br>
+<sub>Time + date, digit color #F3E6C2, and the AOD slice on the budget bar</sub><br>
+<img src="docs/images/showcase/web-aod.png" width="440" alt="Web AOD preview"></td>
+</tr>
+<tr>
+<td align="center"><b>Three wallpapers</b><br>
+<sub>Cycled by a short tap; the preview is on the second, warm-orb face</sub><br>
+<img src="docs/images/showcase/web-multi.png" width="440" alt="Web multiple wallpapers"></td>
+<td align="center"><b>JPEG · lossy</b><br>
+<sub>Palette levels step aside, quality 80, and the size budget drops with them</sub><br>
+<img src="docs/images/showcase/web-jpeg.png" width="440" alt="Web JPEG encoding"></td>
+</tr>
+</table>
+
+<p align="center"><b>Band close-up</b><br>
+<sub>The same aurora face, cropped from the preview column for a social post</sub><br>
+<img src="docs/images/showcase/web-band.png" width="260" alt="Band preview close-up"></p>
 
 ---
 
@@ -391,7 +438,6 @@ pip install -r watchface-tool/requirements.txt   # Pillow + tkinterdnd2
 
 - Processing **video** requires `ffmpeg` (GIF / images do not); add it to PATH.
 - Packaging is pure Python — **no official tooling needed**.
-  bring your own (see [NOTICE](./NOTICE)).
 
 **2. Launch**
 
@@ -741,10 +787,11 @@ miband11-watchface-maker/
 │   ├── 体积与画质实测.md        All measured data
 │   ├── 项目经验.md             Pitfalls, findings, methodology
 │   └── images/                Screenshots used by the READMEs
-│       ├── win-1-wallpaper.png    Windows tab 1 (real screenshot)
-│       ├── win-2-function.png     Windows tab 2 (real screenshot)
+│       ├── win-1-wallpaper.png    PC tab 1 (captured on Linux; no vista theme)
+│       ├── win-2-function.png     PC tab 2 (same)
 │       ├── android-light.png      Android light (reconstructed from source dp/colors)
-│       └── android-dark.png       Android dark (same)
+│       ├── android-dark.png       Android dark (same)
+│       └── showcase/              Web showcase (live screenshots, original gradients)
 ├── tools/
 │   ├── verify_face.py         .face structure checker (read-only, understands AOD layout)
 │   ├── bench_quality.py       Size / quality measurement script
