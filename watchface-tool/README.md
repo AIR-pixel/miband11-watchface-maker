@@ -75,7 +75,7 @@ pip install -r requirements.txt   # Pillow + tkinterdnd2
 ```
 
 - **处理视频**需要 `ffmpeg`（GIF / 图片不需要）。装好后加入 PATH。
-- **打包 .face** 需要 `Compiler.exe`。见下方「Compiler.exe 自备说明」。
+- **打包 .face** 是纯 Python，不需要 `Compiler.exe`，也不需要 Vela IDE。
 
 ### GUI 用的是 tkinter，不是 Qt
 
@@ -116,7 +116,7 @@ python main.py
 python main.py --cli \
   --src 素材.gif --level balanced --fps 12 --max-frames 96 \
   --clip-start 0 --clip-dur 4 \
-  --name MyFace --compiler "path/to/Compiler.exe"
+  --name MyFace
 ```
 
 常用参数：`--level high|balanced|small|tiny|micro|nano`、`--fps 12`、`--clip-start 2.0`、
@@ -128,15 +128,10 @@ python main.py --cli \
 生成的 `.face` 用 **表盘自定义工具**（配合 Mi Fitness 修改版）或 Mi Fitness 官方
 表盘通道安装到小米手环 11。本工具只负责生成 `.face`，不涉及安装链路。
 
-## Compiler.exe 自备说明
+## 不再需要 Compiler.exe
 
-`Compiler.exe` 来自 [m0tral/EasyFace](https://github.com/m0tral/EasyFace)，该仓库**没有开源协议**
-（`license = null`），默认保留所有权利，且本质是从小米官方 Vela IDE 提取的编译器。
-
-因此本项目**不打包、不分发** `Compiler.exe`：
-
-- 首次使用在界面「3. Compiler.exe」处指定它的路径（会记住，存到 `~/.watchface_tool.json`）；
-- 或把它放到本工具目录下（`assets/Compiler.exe` 或项目根 `Compiler.exe`）自动识别。
+早期版本要用户自备官方 `Compiler.exe`，并在界面里填它的路径。现在 `.face` 由
+`watchface_tool/facebin.py` 按二进制格式直接拼出来，界面上没有这一步，运行时也不再调用它。
 
 详细合规说明见 [仓库根的 NOTICE](../NOTICE)。
 
