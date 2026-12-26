@@ -25,6 +25,18 @@ same algorithms and producing the same output format.
 
 ---
 
+## Online Web App & Desktop / Mobile Downloads
+
+| Entry | Link | Role & feature split |
+|---|---|---|
+| **Online web app (recommended)** | <https://air-pixel.github.io/miband11-watchface-maker/> | **Zero install, opens in the browser**, covers the full day-to-day workflow: still images / GIF / video / procedural templates, free crop & trim, AI layout avoidance & contrast palette, on-screen time/date styles, **real binary AOD**, multiple wallpapers, tap actions, smart format selection + 3.5 MB budget fit, `.face` inspection/unpacking and frame-sequence re-import |
+| **Windows client** | [Download watchface-tool-pc from Releases](https://github.com/AIR-pixel/miband11-watchface-maker/releases/latest) | Desktop GUI + pure CLI. **Desktop-only capabilities**: ffmpeg formats (mkv/avi/bmp…), 6 compression tiers (RGB / P32 / P16 + dithering), speed-up mode, 9-grid anchors + arbitrary strftime, custom AOD background & embedded AOD font, batch scripts |
+| **Android client** | [Download APK from Releases](https://github.com/AIR-pixel/miband11-watchface-maker/releases/latest) | Fully offline on-phone generation. **Android-only capabilities**: up to 8 wallpapers, Material 3 UI, no PC required |
+
+All three share the same `.face` binary container protocol (212×520 / Vela OS) and real binary AOD sub-project; web exports are 100% format-compatible with the Windows / Android builds.
+
+---
+
 ## At a glance
 
 | | |
@@ -32,10 +44,10 @@ same algorithms and producing the same output format.
 | **Target device** | Xiaomi Smart Band 11 · 212×520 display · Vela OS (`DeviceType=466`) |
 | **Output** | `.face` (installable watch face) |
 | **Input** | Video (mp4/mov/mkv/webm/avi) · GIF · still images (png/jpg/bmp/webp) |
-| **Three implementations** | Windows (Python + tkinter) · Android (Kotlin UI + Java core) · Web (plain JS) |
+| **Three implementations** | Windows (Python + tkinter) · Android (Kotlin UI + Java core) · Web (React 19 + TypeScript + Vite, pure frontend) |
 | **Windows requirements** | Python 3.8+ · Pillow · `ffmpeg` (video only) |
 | **Android requirements** | None |
-| **Web requirements** | None — open it in a browser, nothing to install |
+| **Web requirements** | None — the online build runs in any modern browser; local dev/build needs Node.js 20+ |
 | **Official tooling** | **Not required on either platform** — no Vela IDE, no official binaries; `.face` is assembled in pure code |
 | **Size budget** | Rule of thumb ≤ 3.5 MB, estimated live as you change parameters |
 
@@ -99,20 +111,17 @@ Three things that matter:
 ### Web version
 
 Live: <https://air-pixel.github.io/miband11-watchface-maker/> ·
-Backup (WorkBuddy, may expire with the event): <https://miband-watchface.app.workbuddy.host/?sharecode=6EL323Y5Q5> ·
-Source: [watchface-web/](watchface-web/) (in this repo, dependency-free vanilla JS)
-Run locally: `cd watchface-web && node tests/serve.mjs 8765`, then open http://127.0.0.1:8765
+Source: [watchface-web/](watchface-web/) (React + TypeScript + Vite, pure frontend) ·
+Run locally: `cd watchface-web && npm ci && npm run dev` (production build: `npm run build`, output in `dist/`; `base` is `'./'` so it works under any sub-path)
 
-The same container format reimplemented for the browser: GIF decoding, palette quantization, PNG
-encoding (zlib via `CompressionStream`), Lua generation and `.face` packing all happen client-side —
-**nothing is uploaded**. Accepts **GIF and video** (mp4/webm/mov, frames are extracted on the main
-thread when you hit generate), plus multiple wallpapers, AOD and on-screen time/date.
+Media decoding, free cropping, GIF/video frame extraction, palette quantization, PNG encoding (zlib via `CompressionStream`),
+4:4:4 JPEG encoding, Lua generation, `.face` packing and inspection all run locally in the browser —
+**nothing is uploaded, no backend or external CDN**. Accepts **still images (PNG/JPG/WebP), GIF, video (mp4/webm/mov) and 4 procedural templates**,
+plus multiple wallpapers, real binary AOD, on-screen time/date (per-wallpaper zone / size / colour / seconds / stroke / date format),
+tap actions (cycle wallpaper / toggle info / pause animation), smart format selection with 3.5 MB budget fit,
+and `.face` inspection/unpacking with frame-sequence re-import.
 
-The web version now includes a built-in 4:4:4 JPEG encoder and no longer relies on the browser `canvas.toBlob` 4:2:0 chroma subsampling; every other parameter matches the desktop version.
-
-> Note: the bare host link without a `sharecode` only opens WorkBuddy's "incomplete link" prompt and does not open the tool; use the full link with `sharecode` above. If the hosted version is unavailable, run it locally instead.
-
-The web version currently accepts GIF / video only, not still images; use the Windows / Android build for still images.
+> The web app is tested and deployed automatically to GitHub Pages by `.github/workflows/deploy-web.yml` on every change under `watchface-web/` (set Settings → Pages → Source to **GitHub Actions** once).
 
 ---
 
@@ -844,15 +853,22 @@ miband11-watchface-maker/
 │       ├── facebin.py         .face pack/unpack core (pure code, no third-party deps)
 │       ├── build.py           Collect project files → pack → write out
 │       └── pipeline.py        Orchestration
-├── watchface-web/            Web build (vanilla JS, zero dependencies)
+├── watchface-web/            Web build (React 19 + TypeScript + Vite, pure frontend)
 │   ├── index.html              UI entry point
-│   ├── app.js                  UI logic (preview, parameters, size estimate)
-│   ├── style.css               UI styles
-│   ├── package.json            Package info (type: module)
+│   ├── package.json            Dependencies and scripts (dev / build / test / test:e2e)
+│   ├── vite.config.ts          Build config (base: './', ready for GitHub Pages sub-paths)
 │   ├── src/
-│   │   ├── worker.js           Generation runs in a Worker
-│   │   └── core/               GIF decoding, video frame extraction, quantization, PNG/JPEG encoding, Lua generation, .face packing
-│   └── tests/                  Byte-exact regression, structure checks, UI end-to-end (excluding tests/golden-src/ binary fixtures)
+│   │   ├── components/         Workshop, simulator, crop editor, style panel, procedural templates, export modal, inspector
+│   │   ├── export/             facePackager (incl. AOD container), aod, luaGenerator (aligned with lua.py ≡ LuaGen.java),
+│   │   │                       JPEG/PNG encoders, budgetOptimizer, framePrep, Web Worker
+│   │   ├── inspect/            .face parsing, inspection analysis, sample face, Lua highlighting
+│   │   ├── media/              Media import, GIF/video frame extraction, frame sequences, AI layout, built-in assets
+│   │   ├── procedural/         Procedural animated templates
+│   │   ├── render/             212×520 main / AOD canvas rendering
+│   │   ├── state/ domain/ styles/
+│   ├── tests/                  Unit tests (incl. AOD packing / Lua baseline) and headless-browser E2E
+│   └── public/                 Static assets (.nojekyll)
+├── .github/workflows/deploy-web.yml  Auto-test, build and deploy the web app to GitHub Pages
 └── watchface-android/         Android build (Kotlin UI + Java core)
     ├── build.sh               Gradle-free build script (javac + kotlinc + R8)
     ├── fetch_kotlinc.sh       Fetches a minimal Kotlin CLI

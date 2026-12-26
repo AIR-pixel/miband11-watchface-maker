@@ -50,3 +50,11 @@ desktop.ini
 # ---------------------------------------------------------------- 发布产物
 # 打包好的 zip / apk，走 GitHub Release 分发，不进源码树。
 dist/
+
+# ---------------------------------------------------------------- 网页版（watchface-web）
+watchface-web/node_modules/
+watchface-web/dist/
+watchface-web/.screenshots/
+watchface-web/tests/artifacts/
+watchface-web/*.local
+*.tsbuildinfo

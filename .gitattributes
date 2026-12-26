@@ -27,6 +27,16 @@ NOTICE         text eol=lf
 *.xml  text eol=lf
 *.gradle text eol=lf
 
+# Web (watchface-web)：TypeScript / React / 样式 / 工作流，统一 LF
+*.ts   text eol=lf
+*.tsx  text eol=lf
+*.js   text eol=lf
+*.mjs  text eol=lf
+*.css  text eol=lf
+*.html text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+
 # Windows 批处理：必须 CRLF（cmd 解析 LF-only 的 .bat 会出错）
 *.bat text eol=crlf
 *.cmd text eol=crlf

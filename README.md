@@ -22,6 +22,18 @@
 
 ---
 
+## 在线网页版入口与客户端下载
+
+| 入口 | 地址 | 定位与功能分工 |
+|---|---|---|
+| **在线网页版（推荐）** | <https://air-pixel.github.io/miband11-watchface-maker/> | **免安装、打开即用**，覆盖日常创作全流程：静态图 / GIF / 视频 / 程序化动态模板、自由裁剪与区间截取、AI 构图避让与对比度配色、主屏时间日期样式、**真二进制息屏 AOD**、多壁纸、点击交互、智能格式择优 + 3.5 MB 预算寻优、`.face` 体检拆包与帧序列回导 |
+| **Windows 客户端** | [Releases 下载 watchface-tool-pc](https://github.com/AIR-pixel/miband11-watchface-maker/releases/latest) | 桌面 GUI + 纯 CLI。**端侧独有能力**：ffmpeg 扩展格式（mkv/avi/bmp 等）、6 档压缩（含 RGB 高位深 / P32 / P16 + 抖动）、快放模式、9 宫格锚点 + 任意 strftime、AOD 自定义底图与内嵌字库、批量脚本 |
+| **安卓客户端** | [Releases 下载 APK](https://github.com/AIR-pixel/miband11-watchface-maker/releases/latest) | 手机端离线生成。**端侧独有能力**：≤8 张壁纸、Material 3 界面、无需电脑 |
+
+三端共用同一套 `.face` 二进制容器协议（212×520 / Vela OS）与真二进制 AOD 子工程，网页版导出的 `.face` 与桌面 / 安卓端产物格式 100% 兼容。
+
+---
+
 ## 速览
 
 | | |
@@ -29,10 +41,10 @@
 | **目标设备** | 小米手环 11 · 屏幕 212×520 · Vela OS（`DeviceType=466`） |
 | **产物** | `.face`（可安装表盘） |
 | **输入** | 视频（mp4/mov/mkv/webm/avi）· GIF · 静态图（png/jpg/bmp/webp） |
-| **三条实现** | Windows（Python + tkinter）· 安卓（Kotlin 界面 + Java 核心）· 网页（原生 JS） |
+| **三条实现** | Windows（Python + tkinter）· 安卓（Kotlin 界面 + Java 核心）· 网页（React 19 + TypeScript + Vite，纯前端） |
 | **Windows 端依赖** | Python 3.8+ · Pillow · `ffmpeg`（仅视频）· tkinterdnd2（拖拽素材用，可选） |
 | **安卓端依赖** | 无 |
-| **网页端依赖** | 无 —— 浏览器打开就能用，不用装任何东西 |
+| **网页端依赖** | 无 —— 在线版浏览器打开就能用；本地开发/构建需 Node.js 20+ |
 | **官方工具** | 三端都**不需要**装 Vela IDE，也不需要任何官方二进制 —— 纯代码拼装 `.face` |
 | **体积预算** | 经验值 ≤ 3.5 MB，改参数时实时预估 |
 
@@ -50,7 +62,7 @@
 - [使用方法](#使用方法)
 - [体积控制的三条结论](#体积控制的三条结论)
 - [安装到手表](#安装到手表)
-- [双端一致性怎么保证](#pc-与安卓的一致性怎么保证网页版另有一套)
+- [双端一致性怎么保证](#pc-与安卓的一致性怎么保证网页版独立回归)
 - [关于 AI 协助](#关于-ai-协助)
 - [项目经验](#项目经验)
 - [免责声明](#免责声明)
@@ -94,20 +106,16 @@
 ### 网页版
 
 在线版：<https://air-pixel.github.io/miband11-watchface-maker/> ·
-备用（WorkBuddy，活动结束可能失效）：<https://miband-watchface.app.workbuddy.host/?sharecode=6EL323Y5Q5> ·
-源码：[watchface-web/](watchface-web/)（本仓库内，零依赖原生 JS）
-本地运行：`cd watchface-web && node tests/serve.mjs 8765`，浏览器打开 http://127.0.0.1:8765
+源码：[watchface-web/](watchface-web/)（React + TypeScript + Vite，纯前端）·
+本地运行：`cd watchface-web && npm ci && npm run dev`（生产构建 `npm run build`，产物在 `dist/`，`base` 已设为 `'./'`，可部署到任意子路径）
 
-同一套容器格式重写了一遍，跑在浏览器里：GIF 解码、调色板量化、PNG 编码（`CompressionStream`
-提供 zlib）、Lua 生成、`.face` 打包全在前端完成，**不上传任何素材**。
-支持 GIF 和**视频直接拖入**（mp4/webm/mov，点生成时在主线程抽帧），以及多壁纸、AOD、主屏时间日期。
+素材解码、自由裁剪、GIF/视频抽帧、调色板量化、PNG 编码（`CompressionStream` 提供 zlib）、4:4:4 JPEG 编码、
+Lua 生成、`.face` 打包与体检拆包全部在浏览器本地完成，**不上传任何素材、不依赖后端或外部 CDN**。
+支持 **静态图（PNG/JPG/WebP）、GIF、视频（mp4/webm/mov）、4 套程序化动态模板**，以及多壁纸、真二进制息屏 AOD、
+主屏时间日期（每壁纸独立分区/字号/颜色/秒数/描边/日期格式）、点击交互（切换壁纸/显隐信息/暂停动画）、
+智能格式择优与 3.5 MB 预算寻优、表盘体检拆包与帧序列回导。
 
-> 注意：不带 `sharecode` 的裸链接只会打开 WorkBuddy 的“链接不完整”提示页，不能直接用；必须用上面带 `sharecode` 的完整链接。如果在线版打不开，优先用本地运行方式。
-
-网页版目前只接受 GIF / 视频，不接受静态图；静态图请用 Windows / 安卓版。
-
-网页版已内置 4:4:4 JPEG 编码器，不再依赖浏览器 `canvas.toBlob` 的 4:2:0 色度子采样，
-其余参数与桌面版一致。
+> 网页版通过 `.github/workflows/deploy-web.yml` 在每次 `watchface-web/` 变更后自动运行 `npm test`、`npm run build` 并发布到 GitHub Pages（Settings → Pages → Source 需选择 **GitHub Actions**）。
 
 ---
 
@@ -615,7 +623,7 @@ python main.py --cli \
 
 ---
 
-## PC 与安卓的一致性怎么保证（网页版另有一套）
+## PC 与安卓的一致性怎么保证（网页版独立回归）
 
 `main.lua` 的生成逻辑、AOD 的控件布局与描述块、`.face` 的拼装，在**两侧各有一份实现**
 （Python 与 Java/Kotlin）。这种「逐行照抄」最容易骗自己 —— 看着一样，字节不一样。
@@ -781,15 +789,22 @@ miband11-watchface-maker/
 │       ├── facebin.py          .face 打包/解包核心（纯代码，零第三方依赖）
 │       ├── build.py            收集工程文件 → 打包 → 落盘
 │       └── pipeline.py         编排
-├── watchface-web/            网页版（原生 JS，零依赖）
+├── watchface-web/            网页版（React 19 + TypeScript + Vite，纯前端）
 │   ├── index.html              界面入口
-│   ├── app.js                  界面逻辑（预览、参数、体积预算）
-│   ├── style.css               界面样式
-│   ├── package.json            包信息（type: module）
+│   ├── package.json            依赖与脚本（dev / build / test / test:e2e）
+│   ├── vite.config.ts          构建配置（base: './'，适配 GitHub Pages 子路径）
 │   ├── src/
-│   │   ├── worker.js           生成任务跑在 Worker 里
-│   │   └── core/               GIF 解码、视频抽帧、量化、PNG/JPEG 编码、Lua 生成、.face 打包
-│   └── tests/                  逐字节回归、结构检查、UI 端到端（不含 tests/golden-src/ 二进制素材）
+│   │   ├── components/         工坊、模拟器、裁剪、样式面板、程序化模板、导出弹层、体检器
+│   │   ├── export/             facePackager（含 AOD 容器）、aod、luaGenerator（对齐 lua.py≡LuaGen.java）、
+│   │   │                       jpeg/png 编码器、budgetOptimizer、framePrep、Web Worker
+│   │   ├── inspect/            .face 解析、体检分析、示例表盘、Lua 高亮
+│   │   ├── media/              素材导入、GIF/视频抽帧、帧序列、智能构图、内置素材
+│   │   ├── procedural/         程序化动态模板
+│   │   ├── render/             212×520 主屏 / AOD 画布渲染
+│   │   ├── state/ domain/ styles/
+│   ├── tests/                  单元测试（含 AOD 打包/Lua 基线）与无头浏览器 E2E
+│   └── public/                 静态资源（.nojekyll）
+├── .github/workflows/deploy-web.yml  网页版自动测试、构建并部署 GitHub Pages
 └── watchface-android/          安卓版（Kotlin 界面 + Java 核心）
     ├── build.sh                无 Gradle 构建脚本（javac + kotlinc + R8）
     ├── fetch_kotlinc.sh        拉一套最小 Kotlin CLI

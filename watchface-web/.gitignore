@@ -1,5 +1,6 @@
-# 测试产物：截图、生成的 .face、临时帧目录 —— 都是可再生的
-tests/out/
-
-# 发版脚本（含令牌读取逻辑，不入库）
-.gh_publish.py
+node_modules/
+dist/
+.screenshots/
+tests/artifacts/
+*.local
+*.tsbuildinfo
